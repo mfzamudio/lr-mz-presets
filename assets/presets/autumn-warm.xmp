@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/" rdf:about="" crs:ProcessVersion="11.0" crs:Name="Autumn Warm" crs:Exposure2012="0.15" crs:Contrast2012="20" crs:Highlights2012="-35" crs:Shadows2012="28" crs:Whites2012="10" crs:Blacks2012="-15" crs:Clarity2012="12" crs:Texture="8" crs:Dehaze="5" crs:Vibrance="18" crs:Saturation="5" crs:Temperature="5800" crs:Tint="8" crs:HueAdjustmentRed="5" crs:HueAdjustmentOrange="8" crs:HueAdjustmentYellow="-5" crs:SaturationAdjustmentRed="10" crs:SaturationAdjustmentOrange="15" crs:SaturationAdjustmentYellow="8" crs:LuminanceAdjustmentOrange="8" crs:LuminanceAdjustmentYellow="5" crs:ColorGradeHighlightHue="42" crs:ColorGradeHighlightSat="18" crs:ColorGradeMidtoneHue="38" crs:ColorGradeMidtoneSat="8" crs:ColorGradeShadowHue="220" crs:ColorGradeShadowSat="12" crs:SharpenAmount="40" crs:SharpenRadius="1.0" crs:LuminanceNoiseReductionAmount="20" crs:ColorNoiseReductionAmount="25" crs:VignetteAmount="-18" crs:VignetteMidpoint="50" crs:GrainAmount="10" crs:GrainSize="25" crs:GrainFrequency="50" crs:ToneCurveName2012="Custom">
+      <crs:ToneCurvePV2012>
+        0, 0, 64, 60, 128, 140, 192, 205, 255, 255
+      </crs:ToneCurvePV2012>
+      <crs:ToneCurvePV2012Red>
+        0, 0, 128, 135, 255, 255
+      </crs:ToneCurvePV2012Red>
+      <crs:ToneCurvePV2012Green>
+        0, 0, 255, 252
+      </crs:ToneCurvePV2012Green>
+      <crs:ToneCurvePV2012Blue>
+        0, 0, 128, 110, 255, 230
+      </crs:ToneCurvePV2012Blue>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>

@@ -1,0 +1,141 @@
+{
+  "nav": {
+    "catalog": "Catalogue",
+    "categories": "Catégories",
+    "most_downloaded": "Les plus téléchargés",
+    "language": "Langue"
+  },
+  "hero": {
+    "headline": "Presets originaux pour Lightroom",
+    "subheadline": "Téléchargement gratuit. Qualité éditoriale. Créés avec passion photographique.",
+    "cta": "Explorer le catalogue",
+    "scroll_hint": "Découvrir les catégories"
+  },
+  "what_are": {
+    "title": "Qu'est-ce qu'un preset ?",
+    "body": "Un preset est un ensemble de réglages d'édition enregistrés que vous pouvez appliquer à vos photos en un seul clic dans Adobe Lightroom. Chaque preset de cette collection est créé et ajusté manuellement pour obtenir un résultat unique et cohérent.",
+    "step1_title": "Télécharger",
+    "step1_body": "Téléchargez le fichier .xmp gratuit depuis la page de chaque preset.",
+    "step2_title": "Importer",
+    "step2_body": "Dans Lightroom, allez dans Presets → clic droit → Importer. Sélectionnez le fichier .xmp.",
+    "step3_title": "Appliquer",
+    "step3_body": "Ouvrez votre photo dans le module Développement et cliquez sur le preset. C'est fait !"
+  },
+  "categories": {
+    "title": "Explorer par catégorie",
+    "seasons": {
+      "name": "Saisons",
+      "description": "Des palettes inspirées des saisons de l'année. Du chaud automne au froid hiver."
+    },
+    "color": {
+      "name": "Couleur",
+      "description": "Des traitements chromatiques marqués pour des résultats cinématographiques et saisissants."
+    },
+    "creative": {
+      "name": "Créatifs",
+      "description": "Des propositions expérimentales qui rompent avec la convention. Osez la différence."
+    },
+    "bw": {
+      "name": "Noir & Blanc",
+      "description": "Des conversions monochromes intemporelles avec un contrôle précis du ton et du grain."
+    },
+    "view_all": "Voir tout"
+  },
+  "most_downloaded": {
+    "title": "Les plus téléchargés"
+  },
+  "coffee": {
+    "title": "Vous avez aimé les presets ?",
+    "body": "Tous les presets sont entièrement gratuits. Si ils vous ont aidé et vous souhaitez soutenir la création, vous pouvez m'offrir un café. Chacun compte !",
+    "button": "M'offrir un café ☕"
+  },
+  "footer": {
+    "last_updated": "Dernière mise à jour",
+    "portfolio": "Portfolio",
+    "rights": "Tous les presets sont la propriété de l'auteur. Usage personnel et non commercial.",
+    "made_with": "Fait avec"
+  },
+  "catalog": {
+    "title": "Catalogue de Presets",
+    "subtitle": "Téléchargement gratuit — compatibles avec Lightroom Classic, Lightroom CC et Camera Raw",
+    "filter_all": "Tous",
+    "filter_seasons": "Saisons",
+    "filter_color": "Couleur",
+    "filter_creative": "Créatifs",
+    "filter_bw": "Noir & Blanc",
+    "search_placeholder": "Rechercher un preset...",
+    "sort_label": "Trier par",
+    "sort_downloads": "Plus téléchargés",
+    "sort_recent": "Plus récents",
+    "sort_az": "A → Z",
+    "downloads_count": "téléchargements",
+    "view_detail": "Voir le détail",
+    "no_results": "Aucun preset trouvé avec ce critère.",
+    "showing": "Affichage"
+  },
+  "card": {
+    "before": "Avant",
+    "after": "Après"
+  },
+  "detail": {
+    "download": "Télécharger le Preset (.xmp)",
+    "download_free": "Téléchargement gratuit",
+    "compatible": "Compatible avec",
+    "version": "Version",
+    "published": "Publié le",
+    "tags": "Tags",
+    "tone_curve": "Courbe des tons",
+    "exposure_panel": "Réglages d'exposition",
+    "color_panel": "Couleur & Température",
+    "hsl_panel": "TSL par canal",
+    "detail_panel": "Détail & Image",
+    "effects_panel": "Effets",
+    "histogram": "Histogramme comparatif",
+    "suggested_use": "Utilisation suggérée",
+    "related": "Presets associés",
+    "install_title": "Comment installer ?",
+    "install_step1": "Téléchargez le fichier .xmp.",
+    "install_step2": "Ouvrez Lightroom → panneau Presets → clic droit → Importer des presets.",
+    "install_step3": "Sélectionnez le fichier téléchargé. Le preset apparaîtra dans votre panneau.",
+    "downloads_count": "téléchargements",
+    "photo_type": "Type de photo",
+    "lighting": "Lumière recommandée",
+    "iso": "Plage ISO",
+    "mood": "Ambiance",
+    "style": "Style",
+    "difficulty": "Difficulté",
+    "before": "Original",
+    "after": "Avec preset"
+  },
+  "difficulty": {
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Avancé"
+  },
+  "photo_type": {
+    "landscape": "Paysage",
+    "portrait": "Portrait",
+    "urban": "Urbain",
+    "nature": "Nature",
+    "interior": "Intérieur"
+  },
+  "lighting": {
+    "golden-hour": "Golden hour",
+    "blue-hour": "Blue hour",
+    "midday": "Midi",
+    "night": "Nuit",
+    "overcast": "Nuageux"
+  },
+  "mood": {
+    "melancholic": "Mélancolique",
+    "adventurous": "Aventureux",
+    "romantic": "Romantique",
+    "modern": "Moderne"
+  },
+  "style": {
+    "warm-dramatic": "Chaud dramatique",
+    "soft-pastel": "Doux pastel",
+    "vibrant": "Vibrant",
+    "minimalist": "Minimaliste"
+  }
+}

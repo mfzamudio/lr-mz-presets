@@ -1,0 +1,141 @@
+{
+  "nav": {
+    "catalog": "Catalog",
+    "categories": "Categories",
+    "most_downloaded": "Most Downloaded",
+    "language": "Language"
+  },
+  "hero": {
+    "headline": "Original Lightroom Presets",
+    "subheadline": "Free download. Editorial quality. Made with photographic love.",
+    "cta": "Explore catalog",
+    "scroll_hint": "Discover categories"
+  },
+  "what_are": {
+    "title": "What is a preset?",
+    "body": "A preset is a saved set of editing adjustments you can apply to your photos with a single click in Adobe Lightroom. Each preset in this collection is manually created and fine-tuned to achieve a unique and consistent result.",
+    "step1_title": "Download",
+    "step1_body": "Download the free .xmp file from each preset's page.",
+    "step2_title": "Import",
+    "step2_body": "In Lightroom, go to Presets → right-click → Import. Select the .xmp file.",
+    "step3_title": "Apply",
+    "step3_body": "Open your photo in the Develop module and click the preset. Done!"
+  },
+  "categories": {
+    "title": "Browse by Category",
+    "seasons": {
+      "name": "Seasons",
+      "description": "Palettes inspired by the seasons of the year. From warm autumn to cold winter."
+    },
+    "color": {
+      "name": "Color",
+      "description": "Distinctive color treatments for cinematic and eye-catching results."
+    },
+    "creative": {
+      "name": "Creative",
+      "description": "Experimental proposals that break with convention. Dare to be different."
+    },
+    "bw": {
+      "name": "Black & White",
+      "description": "Timeless monochrome conversions with precise tone and grain control."
+    },
+    "view_all": "View all"
+  },
+  "most_downloaded": {
+    "title": "Most Downloaded"
+  },
+  "coffee": {
+    "title": "Did you enjoy the presets?",
+    "body": "All presets are completely free. If they've helped you and you'd like to support more creations, you can buy me a coffee. Every one counts!",
+    "button": "Buy me a coffee ☕"
+  },
+  "footer": {
+    "last_updated": "Last updated",
+    "portfolio": "Portfolio",
+    "rights": "All presets are property of the author. Personal and non-commercial use.",
+    "made_with": "Made with"
+  },
+  "catalog": {
+    "title": "Presets Catalog",
+    "subtitle": "Free download — compatible with Lightroom Classic, Lightroom CC and Camera Raw",
+    "filter_all": "All",
+    "filter_seasons": "Seasons",
+    "filter_color": "Color",
+    "filter_creative": "Creative",
+    "filter_bw": "Black & White",
+    "search_placeholder": "Search preset...",
+    "sort_label": "Sort by",
+    "sort_downloads": "Most downloaded",
+    "sort_recent": "Most recent",
+    "sort_az": "A → Z",
+    "downloads_count": "downloads",
+    "view_detail": "View detail",
+    "no_results": "No presets found matching that criteria.",
+    "showing": "Showing"
+  },
+  "card": {
+    "before": "Before",
+    "after": "After"
+  },
+  "detail": {
+    "download": "Download Preset (.xmp)",
+    "download_free": "Free download",
+    "compatible": "Compatible with",
+    "version": "Version",
+    "published": "Published",
+    "tags": "Tags",
+    "tone_curve": "Tone Curve",
+    "exposure_panel": "Exposure Adjustments",
+    "color_panel": "Color & Temperature",
+    "hsl_panel": "HSL by Channel",
+    "detail_panel": "Detail & Image",
+    "effects_panel": "Effects",
+    "histogram": "Comparative Histogram",
+    "suggested_use": "Suggested Use",
+    "related": "Related Presets",
+    "install_title": "How to install?",
+    "install_step1": "Download the .xmp file.",
+    "install_step2": "Open Lightroom → Presets panel → right-click → Import presets.",
+    "install_step3": "Select the downloaded file. The preset will appear in your panel.",
+    "downloads_count": "downloads",
+    "photo_type": "Photo type",
+    "lighting": "Recommended light",
+    "iso": "ISO range",
+    "mood": "Mood",
+    "style": "Style",
+    "difficulty": "Difficulty",
+    "before": "Original",
+    "after": "With preset"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "photo_type": {
+    "landscape": "Landscape",
+    "portrait": "Portrait",
+    "urban": "Urban",
+    "nature": "Nature",
+    "interior": "Interior"
+  },
+  "lighting": {
+    "golden-hour": "Golden hour",
+    "blue-hour": "Blue hour",
+    "midday": "Midday",
+    "night": "Night",
+    "overcast": "Overcast"
+  },
+  "mood": {
+    "melancholic": "Melancholic",
+    "adventurous": "Adventurous",
+    "romantic": "Romantic",
+    "modern": "Modern"
+  },
+  "style": {
+    "warm-dramatic": "Warm dramatic",
+    "soft-pastel": "Soft pastel",
+    "vibrant": "Vibrant",
+    "minimalist": "Minimalist"
+  }
+}

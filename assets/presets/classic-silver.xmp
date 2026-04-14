@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/" rdf:about="" crs:ProcessVersion="11.0" crs:Name="Classic Silver" crs:Exposure2012="0.1" crs:Contrast2012="30" crs:Highlights2012="-20" crs:Shadows2012="15" crs:Whites2012="15" crs:Blacks2012="-25" crs:Clarity2012="20" crs:Texture="15" crs:Dehaze="0" crs:Vibrance="0" crs:Saturation="-100" crs:Temperature="6000" crs:Tint="0" crs:HueAdjustmentRed="0" crs:SaturationAdjustmentRed="0" crs:LuminanceAdjustmentRed="15" crs:LuminanceAdjustmentOrange="10" crs:LuminanceAdjustmentYellow="12" crs:LuminanceAdjustmentGreen="5" crs:LuminanceAdjustmentAqua="-5" crs:LuminanceAdjustmentBlue="-10" crs:SharpenAmount="50" crs:SharpenRadius="1.2" crs:LuminanceNoiseReductionAmount="10" crs:ColorNoiseReductionAmount="0" crs:VignetteAmount="-20" crs:VignetteMidpoint="45" crs:GrainAmount="15" crs:GrainSize="22" crs:GrainFrequency="50" crs:ToneCurveName2012="Custom">
+      <crs:ToneCurvePV2012>
+        0, 10, 64, 65, 128, 135, 192, 200, 255, 248
+      </crs:ToneCurvePV2012>
+      <crs:ToneCurvePV2012Red>
+        0, 0, 255, 255
+      </crs:ToneCurvePV2012Red>
+      <crs:ToneCurvePV2012Green>
+        0, 0, 255, 255
+      </crs:ToneCurvePV2012Green>
+      <crs:ToneCurvePV2012Blue>
+        0, 0, 255, 255
+      </crs:ToneCurvePV2012Blue>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>

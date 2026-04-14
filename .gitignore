@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Node (si se usa Tailwind build)
+node_modules/
+npm-debug.log
+.npm
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets / credenciales
+.env
+*.env.local
+
+# Build output (si se genera)
+/dist/
+/build/
+
+# Claude Code
+.claude/
+
+# Imágenes grandes temporales (trabajar localmente, no commitear RAWs)
+*.raw
+*.RAW
+*.cr2
+*.CR2
+*.nef
+*.NEF
+*.dng
+*.DNG

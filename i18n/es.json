@@ -1,0 +1,141 @@
+{
+  "nav": {
+    "catalog": "Catálogo",
+    "categories": "Categorías",
+    "most_downloaded": "Más descargados",
+    "language": "Idioma"
+  },
+  "hero": {
+    "headline": "Presets originales para Lightroom",
+    "subheadline": "Descarga gratuita. Calidad editorial. Creados con amor fotográfico.",
+    "cta": "Explorar catálogo",
+    "scroll_hint": "Descubre las categorías"
+  },
+  "what_are": {
+    "title": "¿Qué es un preset?",
+    "body": "Un preset es un conjunto de ajustes de edición guardados que puedes aplicar a tus fotos con un solo clic en Adobe Lightroom. Cada preset de esta colección es creado y ajustado manualmente para lograr un resultado único y consistente.",
+    "step1_title": "Descarga",
+    "step1_body": "Descarga el archivo .xmp gratuito desde la página de cada preset.",
+    "step2_title": "Importa",
+    "step2_body": "En Lightroom, ve a Presets → clic derecho → Importar. Selecciona el archivo .xmp.",
+    "step3_title": "Aplica",
+    "step3_body": "Abre tu foto en el módulo Revelado y haz clic en el preset. ¡Listo!"
+  },
+  "categories": {
+    "title": "Explorar por categoría",
+    "seasons": {
+      "name": "Temporadas",
+      "description": "Paletas inspiradas en las estaciones del año. Del cálido otoño al frío invierno."
+    },
+    "color": {
+      "name": "Color",
+      "description": "Tratamientos cromáticos marcados para resultados cinematográficos y llamativos."
+    },
+    "creative": {
+      "name": "Creativos",
+      "description": "Propuestas experimentales que rompen con lo convencional. Para atreverte."
+    },
+    "bw": {
+      "name": "Blanco y Negro",
+      "description": "Conversiones monocromáticas atemporales con control preciso del tono y grano."
+    },
+    "view_all": "Ver todos"
+  },
+  "most_downloaded": {
+    "title": "Los más descargados"
+  },
+  "coffee": {
+    "title": "¿Te gustaron los presets?",
+    "body": "Los presets son completamente gratuitos. Si te han ayudado y quieres apoyar que siga creando, puedes invitarme un café. ¡Cada uno cuenta!",
+    "button": "Invitarme un café ☕"
+  },
+  "footer": {
+    "last_updated": "Última actualización",
+    "portfolio": "Portafolio",
+    "rights": "Todos los presets son propiedad del autor. Uso personal y no comercial.",
+    "made_with": "Hecho con"
+  },
+  "catalog": {
+    "title": "Catálogo de Presets",
+    "subtitle": "Descarga gratuita — compatibles con Lightroom Classic, Lightroom CC y Camera Raw",
+    "filter_all": "Todos",
+    "filter_seasons": "Temporadas",
+    "filter_color": "Color",
+    "filter_creative": "Creativos",
+    "filter_bw": "Blanco y Negro",
+    "search_placeholder": "Buscar preset...",
+    "sort_label": "Ordenar por",
+    "sort_downloads": "Más descargados",
+    "sort_recent": "Más recientes",
+    "sort_az": "A → Z",
+    "downloads_count": "descargas",
+    "view_detail": "Ver detalle",
+    "no_results": "No se encontraron presets con ese criterio.",
+    "showing": "Mostrando"
+  },
+  "card": {
+    "before": "Antes",
+    "after": "Después"
+  },
+  "detail": {
+    "download": "Descargar Preset (.xmp)",
+    "download_free": "Descarga gratuita",
+    "compatible": "Compatible con",
+    "version": "Versión",
+    "published": "Publicado",
+    "tags": "Tags",
+    "tone_curve": "Curva de tonos",
+    "exposure_panel": "Ajustes de exposición",
+    "color_panel": "Color y temperatura",
+    "hsl_panel": "HSL por canal",
+    "detail_panel": "Detalle e imagen",
+    "effects_panel": "Efectos",
+    "histogram": "Histograma comparativo",
+    "suggested_use": "Uso sugerido",
+    "related": "Presets relacionados",
+    "install_title": "¿Cómo instalar?",
+    "install_step1": "Descarga el archivo .xmp.",
+    "install_step2": "Abre Lightroom → panel Presets → clic derecho → Importar presets.",
+    "install_step3": "Selecciona el archivo descargado. El preset aparecerá en tu panel.",
+    "downloads_count": "descargas",
+    "photo_type": "Tipo de fotografía",
+    "lighting": "Luz recomendada",
+    "iso": "Rango ISO",
+    "mood": "Mood",
+    "style": "Estilo",
+    "difficulty": "Dificultad",
+    "before": "Original",
+    "after": "Con preset"
+  },
+  "difficulty": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzado"
+  },
+  "photo_type": {
+    "landscape": "Paisaje",
+    "portrait": "Retrato",
+    "urban": "Urbano",
+    "nature": "Naturaleza",
+    "interior": "Interior"
+  },
+  "lighting": {
+    "golden-hour": "Golden hour",
+    "blue-hour": "Blue hour",
+    "midday": "Mediodía",
+    "night": "Noche",
+    "overcast": "Nublado"
+  },
+  "mood": {
+    "melancholic": "Melancólico",
+    "adventurous": "Aventurero",
+    "romantic": "Romántico",
+    "modern": "Moderno"
+  },
+  "style": {
+    "warm-dramatic": "Cálido dramático",
+    "soft-pastel": "Suave y pastel",
+    "vibrant": "Vibrante",
+    "minimalist": "Minimalista"
+  }
+}

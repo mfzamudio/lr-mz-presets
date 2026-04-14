@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teal &amp; Orange — LR Presets</title>
+  <meta name="description" content="Preset Teal &amp; Orange para Adobe Lightroom. Look cinematográfico con tonos teal y naranja complementarios.">
+  <meta property="og:title" content="Teal &amp; Orange — LR Presets">
+  <meta property="og:description" content="Preset Teal &amp; Orange para Adobe Lightroom.">
+  <meta property="og:image" content="">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- img-comparison-slider -->
+  <script src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    img-comparison-slider {
+      --default-handle-color: rgba(255,255,255,0.85);
+      --default-handle-shadow: 0 2px 12px rgba(0,0,0,0.6);
+      --default-handle-width: 2px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      display: block;
+    }
+    img-comparison-slider img { display: block; width: 100%; object-fit: cover; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-[#0a0a0a] text-neutral-200">
+
+  <!-- ─── NAV ──────────────────────────────────────────────────────────── -->
+  <nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-16
+              bg-[#0a0a0a]/95 backdrop-blur-md border-b border-neutral-800/60">
+
+    <a href="../index.html" class="flex items-center gap-2 font-bold text-lg tracking-tight">
+      <span class="text-amber-400">LR</span><span class="text-white">Presets</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-6">
+      <a href="../catalog.html"
+         class="text-sm text-neutral-400 hover:text-white transition-colors"
+         data-i18n="nav.catalog">Catálogo</a>
+      <a href="../catalog.html#categories"
+         class="text-sm text-neutral-400 hover:text-white transition-colors"
+         data-i18n="nav.categories">Categorías</a>
+    </div>
+
+    <!-- Selector de idioma -->
+    <div class="relative" id="lang-selector">
+      <button id="lang-btn"
+              class="flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white
+                     transition-colors px-3 py-1.5 rounded-lg hover:bg-neutral-800"
+              aria-label="Seleccionar idioma">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0
+               3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+        </svg>
+        <span id="lang-current" class="font-medium">ES</span>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div id="lang-dropdown"
+           class="hidden absolute right-0 top-full mt-1 w-36 bg-neutral-900 rounded-xl
+                  shadow-2xl border border-neutral-700/60 overflow-hidden z-50">
+        <button data-lang="es" class="lang-option flex items-center gap-2.5 px-3 py-2.5 text-sm
+                                      w-full text-left hover:bg-neutral-800 text-neutral-200">
+          🇪🇸 <span>Español</span>
+        </button>
+        <button data-lang="en" class="lang-option flex items-center gap-2.5 px-3 py-2.5 text-sm
+                                      w-full text-left hover:bg-neutral-800 text-neutral-200">
+          🇬🇧 <span>English</span>
+        </button>
+        <button data-lang="fr" class="lang-option flex items-center gap-2.5 px-3 py-2.5 text-sm
+                                      w-full text-left hover:bg-neutral-800 text-neutral-200">
+          🇫🇷 <span>Français</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+
+    <!-- ─── ESTADO DE CARGA ───────────────────────────────────────────── -->
+    <div id="detail-loading" class="flex items-center justify-center min-h-[60vh]">
+      <div class="w-8 h-8 border-2 border-amber-400/30 border-t-amber-400 rounded-full animate-spin"></div>
+    </div>
+
+    <!-- ─── ERROR ────────────────────────────────────────────────────── -->
+    <div id="detail-error" class="hidden flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
+      <div class="text-neutral-600 text-5xl mb-4">404</div>
+      <p class="text-neutral-400 mb-6">Preset no encontrado.</p>
+      <a href="../catalog.html"
+         class="text-sm text-amber-400 hover:text-amber-300 transition-colors"
+         data-i18n="detail.back_catalog">Volver al catálogo</a>
+    </div>
+
+    <!-- ─── CONTENIDO PRINCIPAL ──────────────────────────────────────── -->
+    <div id="detail-content" class="hidden">
+
+      <!-- ── Breadcrumb ────────────────────────────────────────────────── -->
+      <div class="px-6 py-4 max-w-6xl mx-auto">
+        <nav class="flex items-center gap-2 text-xs text-neutral-600">
+          <a href="../index.html" class="hover:text-neutral-400 transition-colors">LR Presets</a>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+          <a href="../catalog.html" class="hover:text-neutral-400 transition-colors"
+             data-i18n="nav.catalog">Catálogo</a>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+          <span id="preset-name" class="text-neutral-400">—</span>
+        </nav>
+      </div>
+
+      <!-- ── Hero: Slider + Info ────────────────────────────────────────── -->
+      <section class="px-6 pb-10 max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+
+          <!-- Slider before/after -->
+          <div>
+            <!-- Línea de acento superior -->
+            <div id="hero-accent-line" class="h-0.5 w-12 mb-4 rounded-full"></div>
+
+            <img-comparison-slider id="before-after-slider" class="rounded-xl">
+              <img slot="first"  src="" alt="Original"    class="rounded-xl">
+              <img slot="second" src="" alt="Con preset"  class="rounded-xl">
+            </img-comparison-slider>
+
+            <!-- Labels -->
+            <div class="flex justify-between mt-2 px-1">
+              <span class="text-xs text-neutral-500" data-i18n="detail.before">Original</span>
+              <span class="text-xs text-neutral-500" data-i18n="detail.after">Con preset</span>
+            </div>
+          </div>
+
+          <!-- Panel de información -->
+          <div class="flex flex-col gap-5">
+
+            <!-- Badge + Nombre -->
+            <div>
+              <span id="preset-category-badge" class="preset-badge mb-3 inline-block">—</span>
+              <h1 id="preset-name" class="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
+                —
+              </h1>
+            </div>
+
+            <!-- Descripción -->
+            <p id="preset-description"
+               class="text-neutral-400 leading-relaxed text-sm md:text-base">
+            </p>
+
+            <!-- Tags -->
+            <div id="preset-tags" class="flex flex-wrap gap-1.5"></div>
+
+            <!-- Metadatos -->
+            <div class="grid grid-cols-2 gap-y-2 gap-x-4 text-xs">
+              <div>
+                <span class="text-neutral-600 block" data-i18n="detail.version">Versión</span>
+                <span id="preset-version-val" class="font-mono text-neutral-300">—</span>
+              </div>
+              <div>
+                <span class="text-neutral-600 block" data-i18n="detail.published">Publicado</span>
+                <span id="preset-published-val" class="text-neutral-300">—</span>
+              </div>
+              <div class="col-span-2">
+                <span class="text-neutral-600 block" data-i18n="detail.compatible">Compatible con</span>
+                <span id="preset-compatible-val" class="text-neutral-300">—</span>
+              </div>
+            </div>
+
+            <!-- CTA Descarga -->
+            <div class="mt-2">
+              <a id="download-btn" href="#" download
+                 class="inline-flex items-center gap-2 w-full justify-center px-6 py-3.5
+                        rounded-xl bg-amber-400 text-neutral-900 font-semibold text-sm
+                        hover:bg-amber-300 transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span data-i18n="detail.download">Descargar Preset (.xmp)</span>
+              </a>
+              <p class="text-center text-xs text-neutral-600 mt-2">
+                <span data-i18n="detail.download_free">Descarga gratuita</span>
+                · <span id="download-count-val" class="font-mono text-neutral-500">0</span>
+                <span data-i18n="detail.downloads_count"> descargas</span>
+              </p>
+            </div>
+
+            <!-- Instrucciones colapsables -->
+            <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer
+                              text-sm font-medium text-neutral-300 hover:text-white select-none
+                              transition-colors list-none">
+                <span data-i18n="detail.install_title">¿Cómo instalar?</span>
+                <svg class="w-4 h-4 text-neutral-500 group-open:rotate-180 transition-transform"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <div class="px-4 pb-4 text-sm text-neutral-400 space-y-2 border-t border-neutral-800 pt-3">
+                <p><span class="text-amber-400 font-mono text-xs mr-2">01</span>
+                   <span data-i18n="detail.install_step1">Descarga el archivo .xmp.</span></p>
+                <p><span class="text-amber-400 font-mono text-xs mr-2">02</span>
+                   <span data-i18n="detail.install_step2">Abre Lightroom → panel Presets → clic derecho → Importar presets.</span></p>
+                <p><span class="text-amber-400 font-mono text-xs mr-2">03</span>
+                   <span data-i18n="detail.install_step3">Selecciona el archivo descargado. El preset aparecerá en tu panel.</span></p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Panel Analítico ───────────────────────────────────────────── -->
+      <section class="px-6 pb-6 max-w-6xl mx-auto">
+        <div class="section-divider"></div>
+        <h2 class="text-lg font-bold text-white mb-6"
+            data-i18n="detail.analytics_title">Panel analítico</h2>
+
+        <!-- Fila 1: Curva de tonos + Exposición -->
+        <div class="grid lg:grid-cols-2 gap-5 mb-5">
+
+          <!-- Curva de tonos -->
+          <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+            <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+                data-i18n="detail.tone_curve">Curva de tonos</h3>
+            <div class="flex items-center justify-center">
+              <div class="w-full max-w-[280px]">
+                <canvas id="tone-curve-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ajustes de exposición -->
+          <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+            <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+                data-i18n="detail.exposure_panel">Ajustes de exposición</h3>
+            <div id="exposure-bars" class="space-y-0.5"></div>
+          </div>
+
+        </div>
+
+        <!-- Fila 2: Color y temperatura + Color Grade -->
+        <div class="grid lg:grid-cols-2 gap-5 mb-5">
+
+          <!-- Color y temperatura -->
+          <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+            <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+                data-i18n="detail.color_panel">Color y temperatura</h3>
+            <div id="color-bars"></div>
+          </div>
+
+          <!-- Color Grade -->
+          <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+            <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+                data-i18n="detail.color_grade">Color Grade</h3>
+            <div id="color-grade" class="flex justify-around items-center py-4"></div>
+          </div>
+
+        </div>
+
+        <!-- Fila 3: HSL por canal (full width) -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 mb-5">
+          <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+              data-i18n="detail.hsl_panel">HSL por canal</h3>
+          <div id="hsl-table"></div>
+        </div>
+
+        <!-- Fila 4: Detalle + Efectos -->
+        <div class="grid lg:grid-cols-2 gap-5 mb-5">
+
+          <!-- Detalle e imagen -->
+          <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+            <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+                data-i18n="detail.detail_panel">Detalle e imagen</h3>
+            <div id="detail-bars" class="space-y-0.5"></div>
+          </div>
+
+          <!-- Efectos -->
+          <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+            <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+                data-i18n="detail.effects_panel">Efectos</h3>
+            <div id="effects-container"></div>
+          </div>
+
+        </div>
+
+        <!-- Fila 5: Histograma (full width) -->
+        <div id="histogram-section" class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 mb-5">
+          <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3"
+              data-i18n="detail.histogram">Histograma comparativo</h3>
+          <canvas id="histogram-canvas" class="w-full rounded-lg" height="120" width="800"
+                  style="background:#0f0f0f"></canvas>
+          <div class="flex items-center gap-5 mt-2 text-xs text-neutral-600">
+            <span class="flex items-center gap-1.5">
+              <span class="inline-block w-6 border-b-2 border-dashed border-neutral-500"></span>
+              <span data-i18n="detail.before">Original</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="inline-block w-6 border-b-2 border-neutral-400"></span>
+              <span data-i18n="detail.after">Con preset</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Fila 6: Uso sugerido -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 mb-5">
+          <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4"
+              data-i18n="detail.suggested_use">Uso sugerido</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4">
+            <div>
+              <div class="text-xs text-neutral-600 mb-0.5" data-i18n="detail.photo_type">Tipo de fotografía</div>
+              <div id="su-photo-type" class="text-sm text-neutral-300">—</div>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-0.5" data-i18n="detail.lighting">Luz recomendada</div>
+              <div id="su-lighting" class="text-sm text-neutral-300">—</div>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-0.5" data-i18n="detail.iso">Rango ISO</div>
+              <div id="su-iso" class="text-sm text-neutral-300 font-mono">—</div>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-0.5" data-i18n="detail.style">Estilo</div>
+              <div id="su-style" class="text-sm text-neutral-300">—</div>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-0.5" data-i18n="detail.mood">Mood</div>
+              <div id="su-mood" class="text-sm text-neutral-300">—</div>
+            </div>
+            <div>
+              <div class="text-xs text-neutral-600 mb-0.5" data-i18n="detail.difficulty">Dificultad</div>
+              <div id="su-difficulty" class="text-sm text-neutral-300">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-500 mb-10">
+          <span>
+            <span id="download-count-val" class="text-white font-bold text-lg">0</span>
+            <span data-i18n="detail.downloads_count"> descargas</span>
+          </span>
+          <span class="text-neutral-700">·</span>
+          <span><span data-i18n="detail.version">Versión</span>
+            <span id="preset-version-val" class="font-mono text-neutral-400 ml-1">—</span></span>
+          <span class="text-neutral-700">·</span>
+          <span><span data-i18n="detail.published">Publicado</span>
+            <span id="preset-published-val" class="text-neutral-400 ml-1">—</span></span>
+        </div>
+
+      </section>
+
+      <!-- ── Presets relacionados ──────────────────────────────────────── -->
+      <section class="px-6 pb-20 max-w-6xl mx-auto">
+        <div class="section-divider"></div>
+        <h2 class="text-xl font-bold text-white mb-6"
+            data-i18n="detail.related">Presets relacionados</h2>
+        <div id="related-presets-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+    </div><!-- #detail-content -->
+
+  </main>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="border-t border-neutral-800/60 py-10 px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4
+                text-sm text-neutral-600">
+      <a href="../catalog.html"
+         class="flex items-center gap-1.5 hover:text-neutral-400 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span data-i18n="detail.back_catalog">Volver al catálogo</span>
+      </a>
+      <div class="flex items-center gap-1.5">
+        <span data-i18n="footer.made_with">Hecho con</span>
+        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        &amp;
+        <a href="https://www.mzamudio.com" target="_blank" rel="noopener noreferrer"
+           class="hover:text-white transition-colors">
+          <span data-i18n="footer.portfolio">Portafolio</span>
+        </a>
+      </div>
+      <p class="text-xs text-center md:text-right max-w-xs"
+         data-i18n="footer.rights">Todos los presets son propiedad del autor.</p>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ──────────────────────────────────────────────────────── -->
+  <script src="../assets/js/i18n.js"></script>
+  <script src="detail.js"></script>
+  <script>
+    // ── Selector de idioma ──────────────────────────────────────────────
+    const langBtn      = document.getElementById('lang-btn');
+    const langDropdown = document.getElementById('lang-dropdown');
+
+    langBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      langDropdown.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => langDropdown.classList.add('hidden'));
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        I18n.load(btn.dataset.lang);
+        langDropdown.classList.add('hidden');
+      });
+    });
+
+    // ── Init ────────────────────────────────────────────────────────────
+    I18n.init();
+    Detail.init();
+  </script>
+
+</body>
+</html>

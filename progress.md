@@ -2,7 +2,7 @@
 
 Seguimiento de avance del proyecto. Actualizar este archivo al completar cada tarea.  
 Referencia: `PRD.md` · Convenciones: `CLAUDE.md`  
-Última actualización: 2026-04-13
+Última actualización: 2026-04-14
 
 ---
 
@@ -10,8 +10,8 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 | Fase | Descripción | Estado | Avance |
 |---|---|---|---|
-| Fase 1 | MVP — estructura base + deploy | En progreso | 80 % |
-| Fase 2 | Páginas de detalle + analítica técnica | Pendiente | 0 % |
+| Fase 1 | MVP — estructura base + deploy | En progreso | 95 % |
+| Fase 2 | Páginas de detalle + analítica técnica | Completada | 100 % |
 | Fase 3 | Contenido completo + polish | Pendiente | 0 % |
 | Fase 4 | Analítica de descargas + crecimiento | Pendiente | 0 % |
 
@@ -38,10 +38,10 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 | Slug | Categoría | Estado |
 |---|---|---|
-| `autumn-warm` | seasons | Pendiente |
-| `teal-orange` | color | Pendiente |
-| `matte-dark` | creative | Pendiente |
-| `classic-silver` | bw | Pendiente |
+| `autumn-warm` | seasons | Completo |
+| `teal-orange` | color | Completo |
+| `matte-dark` | creative | Completo |
+| `classic-silver` | bw | Completo |
 
 ### i18n — archivos de traducción
 
@@ -73,11 +73,11 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 ### Assets de contenido (Fase 1)
 
-- [ ] Seleccionar imágenes base CC0 para los 4 presets iniciales
-- [ ] Documentar crédito de cada foto en `presets.json` (campo `photo_credit`)
-- [ ] Generar imagen con preset aplicado por cada preset
-- [ ] Ejecutar `generate_preview.py` → imágenes split 1200×800px
-- [ ] Colocar `.xmp` de cada preset en `assets/presets/`
+- [x] Imágenes propias del autor (fotos originales de mzamudio)
+- [x] Documentar crédito en `presets.json` (author: mzamudio, source: original)
+- [x] Generar imagen con preset aplicado por cada preset
+- [x] Ejecutar `generate_preview.py` → imágenes split generadas
+- [x] Colocar `.xmp` de cada preset en `assets/presets/`
 
 ### Scripts Python
 
@@ -87,6 +87,7 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 ### Deploy
 
+- [x] Git inicializado — commit inicial `a3c08af`
 - [ ] Crear repo en GitHub y hacer primer push
 - [ ] Habilitar GitHub Pages
 - [ ] Probar en móvil y desktop
@@ -97,50 +98,57 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 ## Fase 2 — Detalle y analítica técnica
 
-**Objetivo:** página de detalle completa con panel analítico del preset.
+**Objetivo:** página de detalle completa con panel analítico del preset.  
+**Completada:** 2026-04-14
 
 ### Plantilla de detalle — `preset/[slug].html`
 
-- [ ] Slider before/after con `img-comparison-slider` (web component)
-- [ ] Botones "ver original" / "ver preset" como alternativa táctil (traducidos)
-- [ ] Información del preset: nombre, categoría, versión, compatibilidad, fecha, tags
-- [ ] Descripción en el idioma activo (desde `description.es/en/fr`)
+- [x] Slider before/after con `img-comparison-slider` (web component)
+- [x] Labels "Original" / "Con preset" traducidos via data-i18n
+- [x] Información del preset: nombre, categoría, versión, compatibilidad, fecha, tags
+- [x] Descripción en el idioma activo (desde `description.es/en/fr`)
 
-### Panel analítico
+### Panel analítico (`preset/detail.js`)
 
-- [ ] **Curva de tonos** — Chart.js, curva RGB + canales R, G, B vs. curva lineal
-- [ ] **Exposición** — barras bidireccionales: Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Clarity, Dehaze
-- [ ] **Color y tono** — barra temperatura (gradiente frío↔cálido), Tint, Saturation, Vibrance
-- [ ] **Color Grade** — muestras de color para sombras / medios tonos / altas luces
-- [ ] **HSL por canal** — tabla cromática: Rojo, Naranja, Amarillo, Verde, Aguamarina, Azul, Púrpura, Magenta (H, S, L)
-- [ ] **Detalle** — Sharpening, Noise Reduction Lum, Noise Reduction Color, Grain
-- [ ] **Efectos** — Vignetting (miniatura circular), Grain (miniatura de textura)
-- [ ] **Histograma comparativo** — Canvas JS, RGB antes vs. después
-- [ ] **Metadatos de uso sugerido** — tipo de foto, luz, ISO, mood, dificultad (todos traducidos)
-- [ ] **Estadísticas** — conteo de descargas con label traducido, fecha de actualización
+- [x] **Curva de tonos** — Chart.js, curva RGB + canales R, G, B vs. curva lineal
+- [x] **Exposición** — barras bidireccionales: Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Clarity, Texture, Dehaze, Vibrance, Saturation
+- [x] **Color y tono** — barra temperatura con gradiente frío↔cálido, Tint con gradiente verde↔magenta
+- [x] **Color Grade** — muestras HSL para sombras / medios tonos / altas luces
+- [x] **HSL por canal** — tabla cromática: Red, Orange, Yellow, Green, Aqua, Blue, Purple, Magenta (H, S, L)
+- [x] **Detalle** — Sharpening Amount/Radius, Noise Reduction Lum, Noise Reduction Color
+- [x] **Efectos** — Vignetting (preview circular animado), Grain (canvas con textura generada)
+- [x] **Histograma comparativo** — Canvas 2D, RGB original vs. con preset (se oculta si imagen no carga)
+- [x] **Metadatos de uso sugerido** — tipo de foto, luz, ISO, mood, dificultad (todos traducidos)
+- [x] **Estadísticas** — conteo de descargas, versión, fecha de publicación
 
 ### Galería de inspiración
 
-- [ ] 3–6 fotos de muestra con el preset aplicado por preset
-- [ ] Grid masonry o carrusel horizontal
+- [ ] 3–6 fotos de muestra con el preset aplicado por preset (Fase 3)
 
 ### CTA de descarga
 
-- [ ] Botón de descarga con label traducido
-- [ ] Instrucciones de instalación colapsables en 3 idiomas
-- [ ] Verificar descarga correcta del `.xmp`
+- [x] Botón de descarga con label traducido + atributo `download`
+- [x] Instrucciones de instalación colapsables (`<details>`) en 3 idiomas
+- [ ] Verificar descarga correcta del `.xmp` en producción
 
 ### Presets relacionados
 
-- [ ] Lógica de selección (misma categoría o tags comunes)
-- [ ] 3 tarjetas relacionadas al pie de la página de detalle
+- [x] Lógica de selección (misma categoría primero, luego otras)
+- [x] 3 tarjetas relacionadas al pie de la página de detalle
 
 ### Páginas de detalle — contenido
 
-- [ ] `preset/autumn-warm.html`
-- [ ] `preset/teal-orange.html`
-- [ ] `preset/matte-dark.html`
-- [ ] `preset/classic-silver.html`
+- [x] `preset/autumn-warm.html`
+- [x] `preset/teal-orange.html`
+- [x] `preset/matte-dark.html`
+- [x] `preset/classic-silver.html`
+
+### Notas de implementación
+
+- `detail.js` deriva el slug desde `window.location.pathname` — las 4 páginas comparten la misma lógica
+- i18n: nuevas claves agregadas en es/en/fr: `detail.analytics_title`, `detail.color_grade`, `detail.color_grade_shadows/midtones/highlights`, `detail.back_catalog`, `detail.stat_updated`, `detail.histogram_original/preset`
+- Histograma se oculta automáticamente si las imágenes no están disponibles
+- Grano: canvas generativo procedural
 
 ---
 

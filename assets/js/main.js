@@ -30,6 +30,21 @@
          class="group block bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800
                 hover:border-neutral-600 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
         <div class="relative overflow-hidden bg-neutral-800" style="aspect-ratio: 3/2">
+          <!-- Fondo placeholder (detrás de las imágenes) -->
+          <div class="absolute inset-0 flex pointer-events-none" aria-hidden="true">
+            <div class="w-1/2 bg-neutral-700 flex items-center justify-center">
+              <svg class="w-8 h-8 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="w-1/2 flex items-center justify-center" style="background:#2a2a2a">
+              <svg class="w-8 h-8 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M5 3l14 9-14 9V3z"/>
+              </svg>
+            </div>
+          </div>
           <!-- Imagen original (mitad izquierda) -->
           <img src="${preset.image_original}"
                alt="${preset.name} — original"
@@ -44,21 +59,6 @@
                style="clip-path: inset(0 0 0 50%)"
                loading="lazy"
                onerror="this.style.display='none'">
-          <!-- Fondo placeholder cuando no hay imágenes -->
-          <div class="absolute inset-0 flex pointer-events-none" aria-hidden="true">
-            <div class="w-1/2 bg-neutral-700 flex items-center justify-center">
-              <svg class="w-8 h-8 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-              </svg>
-            </div>
-            <div class="w-1/2 bg-neutral-650 flex items-center justify-center" style="background:#2a2a2a">
-              <svg class="w-8 h-8 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                  d="M5 3l14 9-14 9V3z"/>
-              </svg>
-            </div>
-          </div>
           <!-- Línea divisoria -->
           <div class="absolute top-0 left-1/2 -translate-x-px w-px h-full bg-white/60 z-10" aria-hidden="true"></div>
           <!-- Labels antes/después -->

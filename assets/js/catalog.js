@@ -67,6 +67,11 @@
          class="group block bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800
                 hover:border-neutral-600 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
         <div class="relative overflow-hidden bg-neutral-800" style="aspect-ratio: 3/2">
+          <!-- Placeholder (detrás de las imágenes) -->
+          <div class="absolute inset-0 flex pointer-events-none" aria-hidden="true">
+            <div class="w-1/2 bg-neutral-700"></div>
+            <div class="w-1/2" style="background:#2a2a2a"></div>
+          </div>
           <img src="${preset.image_original}"
                alt="${preset.name} — original"
                class="absolute inset-0 w-full h-full object-cover"
@@ -79,11 +84,6 @@
                style="clip-path: inset(0 0 0 50%)"
                loading="lazy"
                onerror="this.style.display='none'">
-          <!-- Placeholder -->
-          <div class="absolute inset-0 flex -z-0 pointer-events-none" aria-hidden="true">
-            <div class="w-1/2 bg-neutral-700"></div>
-            <div class="w-1/2" style="background:#2a2a2a"></div>
-          </div>
           <!-- Divisor -->
           <div class="absolute top-0 left-1/2 -translate-x-px w-px h-full bg-white/60 z-10"></div>
           <span class="absolute bottom-2 left-2 text-[10px] font-medium text-white/60 bg-black/50 px-1.5 py-0.5 rounded uppercase tracking-wider z-10">${beforeLabel}</span>

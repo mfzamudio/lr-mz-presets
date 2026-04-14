@@ -28,7 +28,9 @@ Catálogo de presets originales para Lightroom (.xmp) desplegado en GitHub Pages
 ├── assets/
 │   ├── css/
 │   ├── js/
-│   │   └── i18n.js          ← Módulo de internacionalización
+│   │   ├── i18n.js          ← Módulo de internacionalización (singleton I18n)
+│   │   ├── main.js          ← Lógica de index.html (más descargados)
+│   │   └── catalog.js       ← Lógica de catalog.html (filtros, búsqueda, sort)
 │   ├── images/
 │   │   ├── previews/        ← Imágenes split antes/después
 │   │   └── samples/         ← Galería de aplicaciones reales
@@ -46,7 +48,7 @@ Catálogo de presets originales para Lightroom (.xmp) desplegado en GitHub Pages
 
 | Capa | Tecnología |
 |---|---|
-| Hosting | GitHub Pages (rama `gh-pages` o `main /docs`) |
+| Hosting | GitHub Pages — rama `main`, raíz del repo |
 | HTML/CSS/JS | Vanilla — sin frameworks SPA |
 | CSS | Tailwind CSS via CDN o build |
 | Gráficas (curva de tonos, histograma) | Chart.js |
@@ -84,8 +86,8 @@ Catálogo de presets originales para Lightroom (.xmp) desplegado en GitHub Pages
 - Sin frameworks SPA (no React, no Vue, no Angular).
 - Se permite Alpine.js si la interactividad lo justifica.
 - El módulo i18n vive en `assets/js/i18n.js` como objeto singleton (`I18n`).
-- El idioma activo se detecta en este orden: `localStorage('lang')` → `navigator.language` → `'es'`.
-- Persistir el idioma elegido en `localStorage` con clave `'lang'`.
+- El idioma activo se detecta en este orden: `localStorage('lr_presets_lang')` → `navigator.language` → `'es'`.
+- Persistir el idioma elegido en `localStorage` con clave `'lr_presets_lang'`.
 
 ### CSS
 
@@ -100,9 +102,9 @@ Catálogo de presets originales para Lightroom (.xmp) desplegado en GitHub Pages
 
 ### Imágenes
 
-- Formato de entrega: WebP con fallback JPEG. Resolución de previews: 1200×800px.
+- Formato de entrega: JPEG. Resolución de previews: 1200×800px.
 - Las imágenes split (antes/después) se generan con `scripts/generate_preview.py`.
-- Fuentes permitidas (CC0): Unsplash, Pexels, Pixabay. Documentar crédito en `presets.json` campo `"photo_credit"`.
+- **Las fotos son originales del autor** (`photo_credit.source: "original"`). Si en el futuro se usan fotos de terceros, solo se permiten fuentes CC0 (Unsplash, Pexels, Pixabay) documentando el crédito en `presets.json`.
 - Lazy loading en todas las imágenes del catálogo: `loading="lazy"`.
 
 ### `data/presets.json`
@@ -125,7 +127,7 @@ Es la única fuente de verdad. Campos obligatorios por preset:
   "image_preset":   "assets/images/previews/[slug]-preset.jpg",
   "gallery": [],
   "preset_file": "assets/presets/[slug].xmp",
-  "photo_credit": { "author": "", "source": "unsplash|pexels|pixabay", "url": "" },
+  "photo_credit": { "author": "", "source": "original|unsplash|pexels|pixabay", "url": "" },
   "suggested_use": {
     "photo_type": [],      // claves: landscape, portrait, urban, nature, interior
     "lighting": [],        // claves: golden-hour, blue-hour, midday, night, overcast
@@ -143,9 +145,10 @@ Al actualizar cualquier preset, actualizar también `"last_updated"` en la raíz
 ### Scripts Python
 
 - `scripts/generate_xmp.py` — genera archivos `.xmp` desde la definición en `presets.json`.
-- `scripts/generate_preview.py` — genera imágenes split y thumbnails.
+- `scripts/generate_preview.py` — genera imágenes split y thumbnails. Requiere que la imagen `[slug]-original.jpg` ya esté en `assets/images/previews/`.
 - Dependencias: `Pillow`, `opencv-python`, `numpy`. Instalar con `pip install -r scripts/requirements.txt`.
 - Los scripts se ejecutan localmente antes de hacer commit de los assets.
+- **Windows:** usar solo caracteres ASCII en `print()` — los emojis y símbolos Unicode (✓, ⚠) causan `UnicodeEncodeError` en terminales con codificación cp1252.
 
 ---
 
@@ -205,7 +208,7 @@ Al actualizar cualquier preset, actualizar también `"last_updated"` en la raíz
 
 - No usar frameworks SPA (React, Vue, Angular, Svelte).
 - No hardcodear texto visible en un solo idioma sin `data-i18n`.
-- No agregar imágenes sin licencia CC0 o equivalente.
+- No agregar imágenes de terceros sin licencia CC0 o equivalente (las fotos propias del autor siempre están permitidas).
 - No crear backend — el sitio es 100% estático.
 - No duplicar lógica de i18n: todo pasa por `I18n.t('clave')`.
 - No comprometer archivos `.env` o tokens de API en el repo.

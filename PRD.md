@@ -2,8 +2,8 @@
 
 **Producto:** Sitio web estático alojado en GitHub Pages para la distribución y descubrimiento de presets originales para Adobe Lightroom.  
 **Autor:** mzamudio · www.mzamudio.com  
-**Fecha:** 2026-04-13  
-**Estado:** Borrador v0.1  
+**Fecha:** 2026-04-14  
+**Estado:** En desarrollo v0.2 — Fase 1 completada, Fase 2 en curso  
 **Idiomas soportados:** Español (ES) · English (EN) · Français (FR)
 
 ---
@@ -562,13 +562,16 @@ darktable-cli input.jpg output.jpg --style "mi-preset"
 
 ### 12.3 Pipeline de imágenes de preview
 
-#### Fuentes de imágenes (CC0 / derivados permitidos)
-- **Unsplash** — API gratuita, licencia permite modificación y uso comercial
+#### Fuente de imágenes — decisión implementada
+
+**Las fotos son originales del autor (mzamudio).** Esto garantiza autoría completa sobre todo el contenido del sitio. El campo `photo_credit` en `presets.json` usa `"source": "original"` y `"url": "https://www.mzamudio.com"`.
+
+Si en el futuro se necesitan fotos adicionales de terceros, las fuentes CC0 permitidas son:
+- **Unsplash** — licencia permite modificación y uso comercial
 - **Pexels** — CC0, API gratuita
 - **Pixabay** — CC0, API gratuita
-- **Burst by Shopify** — licencia liberal, fotografía diversa
 
-> Documentar crédito del fotógrafo en el footer de cada preset (buena práctica aunque no requerida).
+> Documentar crédito en `presets.json` para cualquier foto de terceros.
 
 #### Script Python de generación de previews
 
@@ -652,18 +655,23 @@ def apply_vignette(img: Image.Image, strength: float) -> Image.Image:
     return Image.fromarray(img_arr.astype(np.uint8))
 ```
 
-#### Workflow end-to-end recomendado
+#### Workflow end-to-end implementado
 
 ```
-1. Diseñar preset en Lightroom Classic (Ruta A) O generarlo con Python (Ruta B)
-2. Seleccionar foto base de Unsplash/Pexels con licencia CC0
-3. Aplicar preset en Lightroom → exportar JPEG resultado
-   (alternativa: ejecutar apply_preset_simulation() para generar preview)
-4. Ejecutar create_split_preview() → genera imagen dividida
-5. Redimensionar a 1200×800px WebP para web
-6. Commitear assets al repo → GitHub Pages los sirve estáticamente
-7. Actualizar presets.json con valores XMP + ruta de imágenes
+1. Diseñar preset en Lightroom Classic → exportar .xmp a assets/presets/
+2. Fotografiar la escena con cámara propia (fotos originales del autor)
+3. Exportar foto original → assets/images/previews/[slug]-original.jpg
+4. Exportar foto con preset aplicado → assets/images/previews/[slug]-preset.jpg
+5. Ejecutar: python scripts/generate_preview.py --slug [slug]
+   → genera [slug]-split.jpg (1200×800px)
+6. Ejecutar: python scripts/generate_xmp.py --slug [slug]
+   → sobreescribe assets/presets/[slug].xmp desde presets.json
+7. Actualizar presets.json: campos xmp_values, photo_credit, last_updated
+8. Agregar preset/[slug].html (plantilla de detalle — Fase 2)
+9. Commit + push → GitHub Pages despliega automáticamente
 ```
+
+> **Nota Windows:** los scripts usan solo caracteres ASCII en `print()` para evitar `UnicodeEncodeError` en terminales cp1252.
 
 ---
 

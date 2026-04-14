@@ -4,6 +4,8 @@ Sitio web estático alojado en **GitHub Pages** para la distribución y descubri
 
 **Autor:** [mzamudio](https://www.mzamudio.com) · **Demo:** [mfzamudio.github.io/lr-mz-presets](https://mfzamudio.github.io/lr-mz-presets)
 
+![Estado](https://img.shields.io/badge/Fase%201-Completada-brightgreen) ![Estado](https://img.shields.io/badge/Fase%202-Completada-brightgreen) ![Estado](https://img.shields.io/badge/Fase%203-Pendiente-lightgrey)
+
 ---
 
 ## Características
@@ -119,6 +121,12 @@ Para agregar texto traducible en HTML usar el atributo `data-i18n`:
 ```
 
 Al agregar una clave nueva, añadirla en los tres archivos (`es.json`, `en.json`, `fr.json`) antes de hacer commit.
+
+## Convenciones importantes
+
+- En tarjetas con imágenes `position:absolute`, el `<div>` placeholder siempre va **antes** de los `<img>` en el DOM — el orden determina el apilamiento CSS.
+- Al agregar texto visible, usar siempre `data-i18n="clave"` — nunca hardcodear en un solo idioma.
+- No modificar `data/presets.json` sin actualizar el campo `last_updated`.
 
 ## Licencia
 

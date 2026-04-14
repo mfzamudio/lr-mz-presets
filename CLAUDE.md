@@ -99,6 +99,7 @@ Catálogo de presets originales para Lightroom (.xmp) desplegado en GitHub Pages
   - `creative` → verde neón/violeta
   - `bw` → escala de grises puros
 - Animaciones: solo hover suave en tarjetas y transición del slider — nada más.
+- **Stacking con `position:absolute`:** el orden en el DOM determina el apilamiento. El elemento placeholder/fondo debe ir **siempre antes** de las imágenes en el HTML — nunca después, o las tapará.
 
 ### Imágenes
 
@@ -159,8 +160,8 @@ Al actualizar cualquier preset, actualizar también `"last_updated"` en la raíz
 3. Exportar la imagen con el preset aplicado a `assets/images/previews/[slug]-preset.jpg`.
 4. Ejecutar `python scripts/generate_preview.py --slug [slug]` para generar la imagen split.
 5. Agregar entrada en `data/presets.json` con todos los campos obligatorios y actualizar `last_updated`.
-6. Agregar la página de detalle `preset/[slug].html` (copiar de la plantilla existente).
-7. Verificar que las 3 claves de descripción (es/en/fr) están completas.
+6. Copiar `preset/autumn-warm.html` como `preset/[slug].html` y actualizar `<title>` y `<meta name="description">`. El resto del contenido lo carga `detail.js` dinámicamente desde el slug de la URL.
+7. Verificar que las 3 claves de descripción (es/en/fr) están completas en `presets.json`.
 8. Probar el sitio localmente (`python -m http.server 8080`) y verificar el cambio de idioma.
 
 ---

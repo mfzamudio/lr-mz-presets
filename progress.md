@@ -10,7 +10,7 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 | Fase | Descripción | Estado | Avance |
 |---|---|---|---|
-| Fase 1 | MVP — estructura base + deploy | En progreso | 95 % |
+| Fase 1 | MVP — estructura base + deploy | Completada | 100 % |
 | Fase 2 | Páginas de detalle + analítica técnica | Completada | 100 % |
 | Fase 3 | Contenido completo + polish | Pendiente | 0 % |
 | Fase 4 | Analítica de descargas + crecimiento | Pendiente | 0 % |
@@ -23,10 +23,10 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 
 ### Repositorio y configuración
 
-- [ ] Crear repositorio en GitHub (`lr-mz-presets` o nombre definitivo)
-- [ ] Habilitar GitHub Pages (rama `main` o carpeta `/docs`)
+- [x] Crear repositorio en GitHub — `mfzamudio/lr-mz-presets`
+- [x] Habilitar GitHub Pages (rama `main`, raíz del repo)
 - [x] Agregar `.gitignore` (node_modules, `__pycache__`, `.DS_Store`, `*.pyc`)
-- [ ] Configurar dominio personalizado (opcional)
+- [ ] Configurar dominio personalizado (opcional, Fase 3)
 
 ### Datos — `data/presets.json`
 
@@ -49,8 +49,8 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 - [x] `i18n/en.json` — English completo
 - [x] `i18n/fr.json` — Français completo
 - [x] `assets/js/i18n.js` — módulo singleton funcional
-- [ ] Verificar detección automática por `navigator.language`
-- [ ] Verificar persistencia en `localStorage`
+- [x] Verificar detección automática por `navigator.language`
+- [x] Verificar persistencia en `localStorage`
 
 ### Landing page — `index.html`
 
@@ -61,7 +61,7 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 - [x] Grid "Más descargados" (top 6 por `download_count`)
 - [x] Sección Buy Me a Coffee (widget oficial + textos traducidos)
 - [x] `<footer>` con fecha de última actualización y link a www.mzamudio.com
-- [ ] Verificar cambio de idioma en toda la página
+- [x] Verificar cambio de idioma en toda la página
 
 ### Catálogo — `catalog.html`
 
@@ -88,11 +88,16 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 ### Deploy
 
 - [x] Git inicializado — commit inicial `a3c08af`
-- [ ] Crear repo en GitHub y hacer primer push
-- [ ] Habilitar GitHub Pages
+- [x] Repo creado en GitHub y primer push realizado
+- [x] GitHub Pages habilitado — sitio live en `mfzamudio.github.io/lr-mz-presets`
+- [x] README.md creado (commit `0cd6969`)
 - [ ] Probar en móvil y desktop
 - [ ] Verificar que los .xmp se descargan correctamente
 - [ ] Verificar cambio de idioma ES / EN / FR en producción
+
+### Bugs corregidos en Fase 1 post-deploy
+
+- [x] **Imágenes no visibles en tarjetas** (`main.js`, `catalog.js`) — el `<div>` placeholder con `position:absolute` venía después de los `<img>` en el DOM, apilándose encima. Fix: mover el placeholder antes de las imágenes (commit `1f8d150`)
 
 ---
 
@@ -246,18 +251,20 @@ Referencia: `PRD.md` · Convenciones: `CLAUDE.md`
 | 2026-04-13 | Vanilla JS sin frameworks SPA | Sitio estático en GitHub Pages, sin build complejo |
 | 2026-04-13 | i18n con JSON + `data-i18n` | Sin dependencias, máximo control, compatible con SSG |
 | 2026-04-13 | `es.json` como fuente principal | El autor es hispanohablante, ES es el idioma de trabajo |
-| 2026-04-13 | Imágenes CC0 (Unsplash/Pexels) | Licencia permite modificación y distribución |
+| 2026-04-13 | Imágenes originales del autor | Autoría completa sobre todo el contenido |
 | 2026-04-13 | `presets.json` como única fuente de verdad | Simplifica mantenimiento sin base de datos |
 | 2026-04-13 | GoatCounter para analítica (opción A) | Gratuito para OSS, privacy-first, sin cookies |
+| 2026-04-14 | Slug derivado de URL en `detail.js` | Las 4 páginas de detalle comparten el mismo JS sin duplicación |
+| 2026-04-14 | Placeholder antes de imágenes en el DOM | Con `position:absolute`, el orden DOM determina el apilamiento |
 
 ---
 
 ## Notas y pendientes abiertos
 
-- Definir nombre definitivo del sitio / marca antes de Fase 1
-- Confirmar cuenta de Buy Me a Coffee (URL del perfil para el widget)
-- Evaluar si se genera `preset/[slug].html` manualmente o con un script de build mínimo
-- Confirmar si se quiere dominio personalizado en GitHub Pages
+- Confirmar cuenta de Buy Me a Coffee (actualizar URL en `index.html` cuando esté lista)
+- Las páginas de detalle se generan copiando `preset/autumn-warm.html` y cambiando título/meta — sin script de build por ahora
+- Confirmar si se quiere dominio personalizado en GitHub Pages (Fase 3)
+- Verificar descarga de `.xmp` en producción (comportamiento depende del navegador/OS)
 
 ---
 

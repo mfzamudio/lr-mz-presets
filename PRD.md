@@ -3,7 +3,7 @@
 **Producto:** Sitio web estático alojado en GitHub Pages para la distribución y descubrimiento de presets originales para Adobe Lightroom.  
 **Autor:** mzamudio · www.mzamudio.com  
 **Fecha:** 2026-04-14  
-**Estado:** En desarrollo v0.2 — Fase 1 completada, Fase 2 en curso  
+**Estado:** En desarrollo v0.3 — Fases 1 y 2 completadas · Sitio live en GitHub Pages  
 **Idiomas soportados:** Español (ES) · English (EN) · Français (FR)
 
 ---
@@ -724,32 +724,35 @@ Como GitHub Pages es 100% estático, el conteo de descargas requiere una soluci�
 
 ## 16. Roadmap de implementación
 
-### Fase 1 — MVP (semana 1-2)
-- [ ] Estructura de archivos y repo GitHub
-- [ ] `presets.json` con 4-6 presets iniciales (1 por categoría)
-- [ ] Archivos `i18n/es.json`, `i18n/en.json`, `i18n/fr.json`
-- [ ] Módulo `i18n.js` con selector de idioma funcional
-- [ ] Landing page con hero, categorías y footer
-- [ ] Catálogo estático con grid de tarjetas split
-- [ ] Deploy inicial en GitHub Pages
+### Fase 1 — MVP ✅ Completada (2026-04-14)
+- [x] Estructura de archivos y repo GitHub (`mfzamudio/lr-mz-presets`)
+- [x] `presets.json` con 4 presets iniciales (1 por categoría)
+- [x] Archivos `i18n/es.json`, `i18n/en.json`, `i18n/fr.json`
+- [x] Módulo `i18n.js` con selector de idioma funcional
+- [x] Landing page con hero, categorías y footer
+- [x] Catálogo filtrable con grid de tarjetas split
+- [x] Deploy en GitHub Pages — sitio live
 
-### Fase 2 — Detalle y analítica (semana 3-4)
-- [ ] Página de detalle con slider before/after
-- [ ] Panel de analítica técnica (curva de tonos, exposición, HSL)
-- [ ] Metadatos de uso sugerido (todos los valores traducidos)
-- [ ] Script Python `generate_preview.py`
+### Fase 2 — Detalle y analítica ✅ Completada (2026-04-14)
+- [x] Página de detalle con slider before/after (`img-comparison-slider`)
+- [x] Panel analítico completo: curva de tonos (Chart.js), exposición, color/temperatura, Color Grade, HSL, detalle, efectos, histograma
+- [x] Metadatos de uso sugerido (todos los valores traducidos)
+- [x] Presets relacionados al pie de cada página de detalle
+- [x] Instrucciones de instalación colapsables en 3 idiomas
+- [x] `preset/detail.js` — lógica compartida para las 4 páginas de detalle
 
-### Fase 3 — Contenido y polish (semana 5-6)
+### Fase 3 — Contenido y polish (pendiente)
 - [ ] 16+ presets finales (4+ por categoría)
-- [ ] Sección "Más descargados" con datos reales
-- [ ] Buy Me a Coffee integrado
-- [ ] Textos de i18n completos y revisados en los 3 idiomas
-- [ ] SEO, sitemap, meta tags Open Graph + hreflang
+- [ ] Galería de inspiración por preset (3-6 fotos)
+- [ ] Buy Me a Coffee — confirmar URL de cuenta
+- [ ] Favicon y meta `theme-color`
+- [ ] Responsive móvil verificado en todas las páginas
+- [ ] SEO: sitemap.xml, hreflang, Open Graph completo
+- [ ] Dominio personalizado (opcional)
 
-### Fase 4 — Analítica y crecimiento (semana 7+)
+### Fase 4 — Analítica y crecimiento (pendiente)
 - [ ] GoatCounter o Cloudflare Worker para descargas reales
-- [ ] Histograma comparativo en JS Canvas
-- [ ] Galería de inspiración por preset
+- [ ] Tracking de clicks en botón de descarga
 - [ ] Compartir en redes sociales (og:image por preset)
 
 ---
@@ -763,4 +766,4 @@ Como GitHub Pages es 100% estático, el conteo de descargas requiere una soluci�
 
 ---
 
-*Documento generado el 2026-04-13. Versión 0.1 — sujeto a revisión tras feedback.*
+*Documento generado el 2026-04-13. Versión 0.3 — actualizado 2026-04-14 tras completar Fases 1 y 2.*
